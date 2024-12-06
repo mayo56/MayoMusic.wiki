@@ -5,26 +5,15 @@ Les IPC sont des requêtes en EventListener ou WebSocket.
 # ALBUM
 ## Demande d'album
 ```
-EVENT: reqAlbums
-SEND SIDE: Front-end
+EVENT: request.albums
 ```
 Demande la liste des albums. 
 
-Cette demande renvoi un évènement `AlbumList`.
-
-## Recharger les albums
-```
-EVENT: reloadAlbums
-SEND SIDE: Front-end
-```
-Demande à recharger la liste des albums. Fait la même chose que `reqAlbums` mais permet, côté Front-end, de ne pas recharger la page.
-
-Cette demande renvoi un évènement `AlbumList`.
+Cette demande renvoi un évènement `response.albumsList`.
 
 ## Liste de albums
 ```
-EVENT: AlbumList
-SEND SIDE: Back-end
+EVENT: response.albumsList
 ```
 Envoi la liste des albums disponible dans le dossier des albums.
 
@@ -34,13 +23,7 @@ Envoi la liste des albums disponible dans le dossier des albums.
    {
       "title": "Titre de l'album",
       "path": "Chemin/vers/l'album",
-      "author": "liste des auteur.e",
-      "cover": "image en Base64"
-      "order": [
-          "Liste",
-          "Des",
-          "Musiques"
-      ]
+      "author": "liste des auteur.e"
    },
    ...
 }
@@ -51,11 +34,7 @@ Envoi la liste des albums disponible dans le dossier des albums.
    {
       "title": "Flume",
       "path": "Users/mayo/Music/MayoMusic/Flume",
-      "author": "Äel,Norah",
-      "cover": "data:image/png;base64,/9j/4AAQSk..."
-      "order": [
-          "Flume.m4a"
-      ]
+      "author": "Äel,Norah"
    },
    ...
 }
@@ -63,8 +42,7 @@ Envoi la liste des albums disponible dans le dossier des albums.
 # MUSIQUE
 ## Demande la liste des musiques d'un album
 ```
-EVENT: reqMusics
-SEND SIDE: Front-end
+EVENT: request.musics
 ```
 DATA
 ```json
@@ -72,12 +50,11 @@ DATA
 ```
 Demande la liste des musiques de l'album demandé.
 
-Renvoi un évènement `MusicList`.
+Renvoi un évènement `response.musicsList`.
 
 ## Liste des musiques
 ```
-EVENT: MusicList
-SEND SIDE: Back-end
+EVENT: response.musicsList
 ```
 Envoi la liste de musique de l'album demandé.
 
@@ -104,5 +81,4 @@ Envoi la liste de musique de l'album demandé.
 ## Jouer une musique
 ```
 EVENT: 
-SEND SIDE:
 ```
