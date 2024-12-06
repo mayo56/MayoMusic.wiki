@@ -6,7 +6,7 @@ Les IPC sont des requêtes en EventListener ou WebSocket.
 ## Demande d'album
 ```
 EVENT: reqAlbums
-SIDE: Front-end
+SEND SIDE: Front-end
 ```
 Demande la liste des albums. 
 
@@ -15,7 +15,7 @@ Cette demande renvoi un évènement `AlbumList`.
 ## Recharger les albums
 ```
 EVENT: reloadAlbums
-SIDE: Front-end
+SEND SIDE: Front-end
 ```
 Demande à recharger la liste des albums. Fait la même chose que `reqAlbums` mais permet, côté Front-end, de ne pas recharger la page.
 
@@ -60,3 +60,43 @@ Envoi la liste des albums disponible dans le dossier des albums.
    ...
 }
 ```
+
+## Demande des musiques d'un album
+```
+EVENT: reqMusics
+SEND SIDE: Front-end
+```
+DATA
+```json
+"Nom de l'album"
+```
+Demande la liste des musiques de l'album demandé.
+
+Renvoi un évènement `MusicList`.
+
+## Liste des musiques
+```
+EVENT: MusicList
+SEND SIDE: Back-end
+```
+Envoi la liste de musique de l'album demandé.
+
+#### Prototype
+```json
+{
+   "order": [
+      "Liste",
+      "Des",
+      "Musiques"
+   ]
+}
+```
+#### Exemple
+```json
+{
+   "order": [
+      "Flume.m4a"
+   ]
+}
+```
+
