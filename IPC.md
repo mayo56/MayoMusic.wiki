@@ -2,7 +2,7 @@ Vous retrouverez ici toute les informations sur les échanges IPC entre le back-
 
 Les IPC sont des requêtes en EventListener ou WebSocket.
 
-# Album
+# ALBUM
 ## Demande d'album
 ```
 EVENT: reqAlbums
@@ -60,8 +60,8 @@ Envoi la liste des albums disponible dans le dossier des albums.
    ...
 }
 ```
-
-## Demande des musiques d'un album
+# MUSIQUE
+## Demande la liste des musiques d'un album
 ```
 EVENT: reqMusics
 SEND SIDE: Front-end
@@ -100,3 +100,9 @@ Envoi la liste de musique de l'album demandé.
 }
 ```
 
+# PLAYER
+## Jouer une musique
+```
+EVENT: 
+SEND SIDE:
+```
